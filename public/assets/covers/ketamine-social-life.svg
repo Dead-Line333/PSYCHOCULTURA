@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img">
+  <defs>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="32"/>
+  </filter>
+  <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="10"/>
+  </filter>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#08020d" stop-opacity=".06"/>
+    <stop offset=".62" stop-color="#08020d" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#08020d" stop-opacity=".84"/>
+  </linearGradient>
+  <radialGradient id="vig" cx=".5" cy=".42" r=".72">
+    <stop offset=".48" stop-color="#07010d" stop-opacity="0"/>
+    <stop offset="1" stop-color="#07010d" stop-opacity=".66"/>
+  </radialGradient>
+  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path d="M0 3.5h4" stroke="#fff" stroke-opacity=".045" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.5" fill="#fff" fill-opacity=".07"/>
+  </pattern>
+</defs>
+  <rect width="1200" height="800" fill="#07010d"/>
+  
+  <rect width="1200" height="800" fill="#031016"/>
+  <circle cx="600" cy="402" r="348" fill="#006c91" opacity=".25" filter="url(#soft)"/>
+  <g fill="none" stroke="#74f7ff" stroke-width="1.4" opacity=".45">
+    <ellipse cx="600" cy="407" rx="364" ry="150"/>
+    <ellipse cx="600" cy="407" rx="280" ry="112"/>
+    <ellipse cx="600" cy="407" rx="192" ry="74"/>
+    <path d="M600 40 V760"/><path d="M120 407 H1080"/>
+  </g>
+  <path d="M510 225 C510 151 565 107 632 132 C692 155 692 242 648 292 C615 329 595 354 595 400 C595 458 677 472 677 545 C677 613 617 649 552 626 C494 605 493 535 534 493 C567 461 584 435 584 400 C584 348 510 317 510 225Z" fill="#bff9ff" opacity=".76"/>
+  <path d="M690 225 C690 151 635 107 568 132 C508 155 508 242 552 292 C585 329 605 354 605 400 C605 458 523 472 523 545 C523 613 583 649 648 626 C706 605 707 535 666 493 C633 461 616 435 616 400 C616 348 690 317 690 225Z" fill="#00e5ff" opacity=".22"/>
+  <g fill="#ff2e88">
+    <rect x="581" y="126" width="38" height="552" opacity=".18"/>
+    <rect x="581" y="254" width="38" height="12" opacity=".7"/>
+    <rect x="581" y="537" width="38" height="8" opacity=".55"/>
+  </g>
+  <g fill="#031016" stroke="#ffe600" stroke-width="2">
+    <rect x="276" y="526" width="94" height="32" rx="9" transform="rotate(-24 276 526)" opacity=".8"/>
+    <rect x="272" y="570" width="110" height="28" rx="8" transform="rotate(-24 272 570)" opacity=".55"/>
+    <rect x="820" y="544" width="42" height="86" rx="4" transform="rotate(20 820 544)" opacity=".75"/>
+    <path d="M835 523 h33 v22 h-33Z" transform="rotate(20 835 523)" opacity=".75"/>
+  </g>
+  <g fill="none" stroke="#fff6ff" stroke-width="2" opacity=".55">
+    <path d="M373 205 h38 v38 h-38Z"/><path d="M392 186 v76"/><path d="M354 224 h76"/>
+    <path d="M851 249 h29 v29 h-29Z"/><path d="M865.5 235 v57"/><path d="M837 263.5 h57"/>
+  </g>
+  <g fill="#fff6ff" opacity=".6">
+    <circle cx="235" cy="267" r="2"/><circle cx="997" cy="337" r="1.6"/><circle cx="723" cy="671" r="2.2"/>
+  </g>
+  <g font-family="ui-monospace, monospace" fill="#fff" fill-opacity=".55" font-size="11" letter-spacing="3">
+    <text x="54" y="706">ANAESTHESIA / PLEASURE / CLINIC</text>
+    <text x="54" y="728">ONE MOLECULE, THREE REGIMES</text>
+  </g>
+
+  <rect width="1200" height="800" fill="url(#dots)" opacity=".6"/>
+  <rect width="1200" height="800" fill="url(#scan)"/>
+  <rect width="1200" height="800" fill="url(#shade)"/>
+  <rect width="1200" height="800" fill="url(#vig)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fff" fill-opacity=".6">
+    <text x="54" y="62" font-size="14" letter-spacing="4">PSYCHOCULTURA / FIELD PLATE 11</text>
+    <text x="54" y="86" font-size="11" letter-spacing="3" fill-opacity=".35">SUBSTANCE PROFILES</text>
+    <text x="1146" y="754" text-anchor="end" font-size="11" letter-spacing="3" fill-opacity=".32">OPEN ARCHIVE</text>
+  </g>
+</svg>

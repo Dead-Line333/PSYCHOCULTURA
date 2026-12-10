@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img">
+  <defs>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="32"/>
+  </filter>
+  <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="10"/>
+  </filter>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#08020d" stop-opacity=".06"/>
+    <stop offset=".62" stop-color="#08020d" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#08020d" stop-opacity=".84"/>
+  </linearGradient>
+  <radialGradient id="vig" cx=".5" cy=".42" r=".72">
+    <stop offset=".48" stop-color="#07010d" stop-opacity="0"/>
+    <stop offset="1" stop-color="#07010d" stop-opacity=".66"/>
+  </radialGradient>
+  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path d="M0 3.5h4" stroke="#fff" stroke-opacity=".045" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.5" fill="#fff" fill-opacity=".07"/>
+  </pattern>
+</defs>
+  <rect width="1200" height="800" fill="#07010d"/>
+  
+  <rect width="1200" height="800" fill="#f3e8c9"/>
+  <defs>
+    <pattern id="tDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.5" fill="#ff2e88" fill-opacity=".36"/>
+      <circle cx="13" cy="13" r="1.4" fill="#00e5ff" fill-opacity=".45"/>
+    </pattern>
+    <linearGradient id="tRain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff2e88"/><stop offset=".34" stop-color="#ff7a00"/><stop offset=".67" stop-color="#b6ff3b"/><stop offset="1" stop-color="#00e5ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#tRain)" opacity=".23"/>
+  <rect width="1200" height="800" fill="url(#tDots)" opacity=".8"/>
+  <g transform="rotate(-7 600 400)">
+    <path d="M600 102 L896 700 L714 700 L600 456 L486 700 L304 700Z" fill="#00e5ff" opacity=".58" transform="translate(28 0)"/>
+    <path d="M600 102 L896 700 L714 700 L600 456 L486 700 L304 700Z" fill="#ff2e88" opacity=".63" transform="translate(-22 0)"/>
+    <path d="M600 102 L896 700 L714 700 L600 456 L486 700 L304 700Z" fill="#0a0710"/>
+    <path d="M420 531 H780 L748 607 H452Z" fill="#f3e8c9"/>
+    <circle cx="600" cy="293" r="53" fill="#ffe600"/>
+    <circle cx="600" cy="293" r="53" fill="none" stroke="#f3e8c9" stroke-width="2"/>
+  </g>
+  <g opacity=".75">
+    <rect x="0" y="87" width="1200" height="3" fill="#0a0710"/>
+    <rect x="0" y="93" width="1200" height="1" fill="#ff2e88"/>
+    <rect x="0" y="719" width="1200" height="3" fill="#0a0710"/>
+  </g>
+  <g fill="none" stroke="#0a0710" stroke-width="1.2" opacity=".42">
+    <path d="M70 400 C160 260 260 260 350 400 C440 540 540 540 630 400 C720 260 820 260 910 400 C1000 540 1100 540 1170 400"/>
+    <path d="M70 412 C160 272 260 272 350 412 C440 552 540 552 630 412 C720 272 820 272 910 412 C1000 552 1100 552 1170 412"/>
+  </g>
+  <g font-family="ui-monospace, monospace" fill="#0a0710" font-size="11" letter-spacing="3" opacity=".74">
+    <text x="54" y="752">THE LETTER AS AFTERIMAGE</text>
+    <text x="1146" y="752" text-anchor="end">PSYCHEDELIC POSTER / 1966</text>
+  </g>
+
+  <rect width="1200" height="800" fill="url(#dots)" opacity=".6"/>
+  <rect width="1200" height="800" fill="url(#scan)"/>
+  <rect width="1200" height="800" fill="url(#shade)"/>
+  <rect width="1200" height="800" fill="url(#vig)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fff" fill-opacity=".6">
+    <text x="54" y="62" font-size="14" letter-spacing="4">PSYCHOCULTURA / FIELD PLATE 06</text>
+    <text x="54" y="86" font-size="11" letter-spacing="3" fill-opacity=".35">MUSIC &amp; ART</text>
+    <text x="1146" y="754" text-anchor="end" font-size="11" letter-spacing="3" fill-opacity=".32">OPEN ARCHIVE</text>
+  </g>
+</svg>

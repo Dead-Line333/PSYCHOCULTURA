@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "PixelHant";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/pixelhant.woff") format("woff");
+}
+
+@font-face {
+  font-family: "PixelHans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/pixelhans.woff") format("woff");
+}

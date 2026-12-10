@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img">
+  <defs>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="32"/>
+  </filter>
+  <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="10"/>
+  </filter>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#08020d" stop-opacity=".06"/>
+    <stop offset=".62" stop-color="#08020d" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#08020d" stop-opacity=".84"/>
+  </linearGradient>
+  <radialGradient id="vig" cx=".5" cy=".42" r=".72">
+    <stop offset=".48" stop-color="#07010d" stop-opacity="0"/>
+    <stop offset="1" stop-color="#07010d" stop-opacity=".66"/>
+  </radialGradient>
+  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path d="M0 3.5h4" stroke="#fff" stroke-opacity=".045" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.5" fill="#fff" fill-opacity=".07"/>
+  </pattern>
+</defs>
+  <rect width="1200" height="800" fill="#07010d"/>
+  
+  <rect width="1200" height="800" fill="#06110f"/>
+  <path d="M127 0 L512 800 L0 800 L0 0Z" fill="#00e5ff" opacity=".16"/>
+  <path d="M1070 0 L690 800 L1200 800 L1200 0Z" fill="#ff2e88" opacity=".2"/>
+  <path d="M600 0 L600 800" stroke="#b6ff3b" stroke-width="2" opacity=".35"/>
+  <circle cx="600" cy="346" r="207" fill="#ffe600"/>
+  <circle cx="600" cy="346" r="207" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>
+  <g fill="#0a0b05">
+    <circle cx="522" cy="297" r="25"/><circle cx="678" cy="297" r="25"/>
+    <path d="M485 378 C524 458 676 458 715 378" fill="none" stroke="#0a0b05" stroke-width="26" stroke-linecap="round"/>
+  </g>
+  <g fill="#ff2e88" opacity=".95">
+    <rect x="235" y="0" width="22" height="800" transform="rotate(28 235 0)"/>
+    <rect x="927" y="0" width="9" height="800" transform="rotate(-22 927 0)" fill="#b6ff3b"/>
+  </g>
+  <g fill="#06020c">
+    <path d="M0 643 C113 584 191 608 274 584 C366 557 438 621 526 604 C617 586 704 556 797 588 C885 618 984 572 1200 625 L1200 800 L0 800Z"/>
+    <g transform="translate(75 599)">
+      <circle cx="0" cy="0" r="23"/><path d="M-46 180 V94 Q-46 48 0 48 Q46 48 46 94 V180Z"/>
+    </g>
+    <g transform="translate(198 610) scale(.85)">
+      <circle cx="0" cy="0" r="23"/><path d="M-46 180 V94 Q-46 48 0 48 Q46 48 46 94 V180Z"/>
+    </g>
+    <g transform="translate(933 604) scale(.9)">
+      <circle cx="0" cy="0" r="23"/><path d="M-46 180 V94 Q-46 48 0 48 Q46 48 46 94 V180Z"/>
+    </g>
+    <g transform="translate(1058 622) scale(1.06)">
+      <circle cx="0" cy="0" r="23"/><path d="M-46 180 V94 Q-46 48 0 48 Q46 48 46 94 V180Z"/>
+    </g>
+  </g>
+  <g fill="#ffe600">
+    <circle cx="369" cy="185" r="4"/><circle cx="845" cy="149" r="3"/><circle cx="1002" cy="248" r="4"/>
+  </g>
+  <g font-family="ui-monospace, monospace" fill="#fff" fill-opacity=".65" font-size="11" letter-spacing="3">
+    <text x="54" y="735">A TEMPORARY AUTONOMOUS ZONE</text>
+    <text x="1146" y="735" text-anchor="end">1988 / SECOND SUMMER OF LOVE</text>
+  </g>
+
+  <rect width="1200" height="800" fill="url(#dots)" opacity=".6"/>
+  <rect width="1200" height="800" fill="url(#scan)"/>
+  <rect width="1200" height="800" fill="url(#shade)"/>
+  <rect width="1200" height="800" fill="url(#vig)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fff" fill-opacity=".6">
+    <text x="54" y="62" font-size="14" letter-spacing="4">PSYCHOCULTURA / FIELD PLATE 05</text>
+    <text x="54" y="86" font-size="11" letter-spacing="3" fill-opacity=".35">COUNTERCULTURE</text>
+    <text x="1146" y="754" text-anchor="end" font-size="11" letter-spacing="3" fill-opacity=".32">OPEN ARCHIVE</text>
+  </g>
+</svg>

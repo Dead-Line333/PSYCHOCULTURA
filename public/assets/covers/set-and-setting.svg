@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img">
+  <defs>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="32"/>
+  </filter>
+  <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="10"/>
+  </filter>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#08020d" stop-opacity=".06"/>
+    <stop offset=".62" stop-color="#08020d" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#08020d" stop-opacity=".84"/>
+  </linearGradient>
+  <radialGradient id="vig" cx=".5" cy=".42" r=".72">
+    <stop offset=".48" stop-color="#07010d" stop-opacity="0"/>
+    <stop offset="1" stop-color="#07010d" stop-opacity=".66"/>
+  </radialGradient>
+  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path d="M0 3.5h4" stroke="#fff" stroke-opacity=".045" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.5" fill="#fff" fill-opacity=".07"/>
+  </pattern>
+</defs>
+  <rect width="1200" height="800" fill="#07010d"/>
+  
+  <defs>
+    <linearGradient id="rWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081327"/><stop offset=".53" stop-color="#23143d"/><stop offset="1" stop-color="#0a0714"/>
+    </linearGradient>
+    <linearGradient id="rLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9ffe5" stop-opacity=".92"/><stop offset=".7" stop-color="#ff9ece" stop-opacity=".33"/><stop offset="1" stop-color="#ff2e88" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#rWall)"/>
+  <path d="M360 591 L360 267 C360 145 451 78 600 78 C749 78 840 145 840 267 L840 591Z" fill="#120b22" stroke="#4ce2ff" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M410 591 L410 282 C410 186 476 132 600 132 C724 132 790 186 790 282 L790 591Z" fill="url(#rLight)" opacity=".8" filter="url(#soft2)"/>
+  <path d="M479 591 L479 305 C479 232 527 189 600 189 C673 189 721 232 721 305 L721 591Z" fill="#ffdff1" opacity=".45"/>
+  <g stroke="#00e5ff" stroke-opacity=".25">
+    <path d="M0 591 H1200"/><path d="M94 591 L365 390"/><path d="M1106 591 L835 390"/>
+    <path d="M211 591 L420 420"/><path d="M372 591 L476 450"/><path d="M828 591 L724 450"/><path d="M989 591 L780 420"/>
+  </g>
+  <g fill="#06030c" opacity=".9">
+    <path d="M532 622 L668 622 L653 671 L547 671Z"/>
+    <path d="M560 671 L559 736 M640 671 L641 736"/>
+    <path d="M551 379 C551 325 649 325 649 379 L649 488 L612 488 L612 439 L588 439 L588 488 L551 488Z"/>
+    <path d="M551 539 L649 539 L649 563 L551 563Z"/>
+    <path d="M560 563 L555 628 M640 563 L645 628"/>
+  </g>
+  <g fill="none" stroke="#fff6ff" stroke-opacity=".25">
+    <circle cx="600" cy="588" r="268"/><circle cx="600" cy="588" r="196"/>
+  </g>
+  <g font-family="ui-monospace, monospace" fill="#00e5ff" font-size="11" letter-spacing="3" opacity=".7">
+    <text x="54" y="709">DRUG / SET / SETTING</text>
+    <text x="54" y="731">A ROOM IS PART OF THE DOSE</text>
+  </g>
+  <rect x="0" y="660" width="1200" height="9" fill="#ff2e88" opacity=".5"/>
+
+  <rect width="1200" height="800" fill="url(#dots)" opacity=".6"/>
+  <rect width="1200" height="800" fill="url(#scan)"/>
+  <rect width="1200" height="800" fill="url(#shade)"/>
+  <rect width="1200" height="800" fill="url(#vig)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fff" fill-opacity=".6">
+    <text x="54" y="62" font-size="14" letter-spacing="4">PSYCHOCULTURA / FIELD PLATE 04</text>
+    <text x="54" y="86" font-size="11" letter-spacing="3" fill-opacity=".35">RESEARCH &amp; PHARMACOLOGY</text>
+    <text x="1146" y="754" text-anchor="end" font-size="11" letter-spacing="3" fill-opacity=".32">OPEN ARCHIVE</text>
+  </g>
+</svg>

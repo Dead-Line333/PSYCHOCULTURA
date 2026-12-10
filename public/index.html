@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant" data-locale="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#12002a">
+  <script src="/assets/js/theme-init.js"></script>
+  <meta name="description" content="PSYCHOCULTURA — 一部關於精神活性文化、歷史、政治、藝術與照護的開放檔案。An open archive of psychoactive culture.">
+  <title>PSYCHOCULTURA</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/pixel-fonts.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/theme-light.css">
+</head>
+<body>
+  <div class="trip" aria-hidden="true">
+    <canvas class="trip-canvas" data-trip-canvas></canvas>
+    <div class="trip-scrim"></div>
+  </div>
+
+  <a class="skip-link" href="#main">跳至主要內容 / Skip to content</a>
+  <div class="page-shell">
+    <header id="site-header"></header>
+    <main id="main" tabindex="-1">
+      <div id="app">
+        <div class="loading-screen"><span class="loading-glyph" aria-hidden="true">▚</span><span>正在讀取檔案… / Opening the archive…</span></div>
+      </div>
+    </main>
+    <footer id="site-footer"></footer>
+  </div>
+
+  <div id="dialog-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d6a9"/><stop offset=".54" stop-color="#e18a82"/><stop offset="1" stop-color="#5b3157"/></linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7b4d"/><stop offset="1" stop-color="#2d2118"/></linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 3.5h4" stroke="#fff" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1180" cy="300" r="180" fill="#ffcf65" opacity=".92"/>
+  <circle cx="1180" cy="300" r="230" fill="none" stroke="#ff2e88" stroke-opacity=".45" stroke-dasharray="2 18"/>
+  <path d="M0 630 C250 560 420 630 660 590 C920 547 1080 640 1600 540 L1600 1000 L0 1000Z" fill="#5d4633" opacity=".75"/>
+  <path d="M0 720 C260 650 440 740 730 680 C1000 624 1220 725 1600 668 L1600 1000 L0 1000Z" fill="url(#sand)"/>
+  <g fill="#15371b">
+    <path d="M480 850 V590 q0 -48 38 -48 q38 0 38 48 v260z"/>
+    <path d="M438 690 q0 -92 56 -92 q28 0 39 23 v90 q-16 20 -43 20 q-52 0 -52 -41z"/>
+    <path d="M550 738 q0 -103 60 -103 q40 0 40 58 v68 p-36 -20z"/>
+    <path d="M449 607 q-43 0 -43 -42 q0 -42 43 -42 q20 0 34 14 v59 q-15 11 -34 11z"/>
+  </g>
+  <g fill="#f9e9dd">
+    <circle cx="493" cy="714" r="11"/><circle cx="539" cy="660" r="9"/><circle cx="566" cy="760" r="8"/><circle cx="467" cy="572" r="6"/>
+  </g>
+  <g font-family="ui-monospace, monospace" fill="#fff" fill-opacity=".62" font-size="14" letter-spacing="4">
+    <text x="100" y="300">01 / THE PLANT IS A RELATION</text>
+    <path d="M100 320h320" stroke="#fff" stroke-opacity=".35"/>
+    <text x="1060" y="780">02 / THE DESERT IS A RECORD</text>
+    <path d="M1060 800h330" stroke="#fff" stroke-opacity=".35"/>
+  </g>
+  <path d="M570 720 C720 670 835 746 1020 714 C1185 685 1310 620 1500 640" fill="none" stroke="#ffe600" stroke-width="3" stroke-dasharray="8 15" opacity=".8"/>
+  <g fill="#ffe600"><circle cx="570" cy="720" r="6"/><circle cx="1020" cy="714" r="5"/><circle cx="1500" cy="640" r="4"/></g>
+  <rect width="1600" height="1000" fill="url(#scan)"/>
+  <g font-family="ui-monospace, monospace" fill="#fff" fill-opacity=".55" font-size="12" letter-spacing="4">
+    <text x="58" y="72">PSYCHOCULTURA / FIGURE 02</text>
+    <text x="1542" y="944" text-anchor="end">FIELD NOTE / CHIHUAHUAN DESERT</text>
+  </g>
+</svg>

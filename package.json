@@ -1,0 +1,18 @@
+{
+  "name": "psychocultura",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An editable bilingual archive of psychoactive culture",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "marked": "^18.4.0",
+    "sanitize-html": "^2.18.2"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

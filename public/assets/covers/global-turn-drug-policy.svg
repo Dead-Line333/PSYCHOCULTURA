@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img">
+  <defs>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="32"/>
+  </filter>
+  <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="10"/>
+  </filter>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#08020d" stop-opacity=".06"/>
+    <stop offset=".62" stop-color="#08020d" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#08020d" stop-opacity=".84"/>
+  </linearGradient>
+  <radialGradient id="vig" cx=".5" cy=".42" r=".72">
+    <stop offset=".48" stop-color="#07010d" stop-opacity="0"/>
+    <stop offset="1" stop-color="#07010d" stop-opacity=".66"/>
+  </radialGradient>
+  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path d="M0 3.5h4" stroke="#fff" stroke-opacity=".045" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.5" fill="#fff" fill-opacity=".07"/>
+  </pattern>
+</defs>
+  <rect width="1200" height="800" fill="#07010d"/>
+  
+  <rect width="1200" height="800" fill="#0e0704"/>
+  <g fill="#ff7a00" opacity=".9">
+    <path d="M0 0 H1200 V56 H0Z"/><path d="M0 744 H1200 V800 H0Z"/>
+  </g>
+  <g fill="#0e0704">
+    <path d="M68 0 l44 56 H70 L26 0Z"/><path d="M178 0 l44 56 h-42 L136 0Z"/><path d="M288 0 l44 56 h-42 L246 0Z"/><path d="M398 0 l44 56 h-42 L356 0Z"/><path d="M508 0 l44 56 h-42 L466 0Z"/><path d="M618 0 l44 56 h-42 L576 0Z"/><path d="M728 0 l44 56 h-42 L686 0Z"/><path d="M838 0 l44 56 h-42 L796 0Z"/><path d="M948 0 l44 56 h-42 L906 0Z"/><path d="M1058 0 l44 56 h-42 L1016 0Z"/>
+    <path d="M110 800 l44 -56 h-42 l-44 56Z"/><path d="M220 800 l44 -56 h-42 l-44 56Z"/><path d="M330 800 l44 -56 h-42 l-44 56Z"/><path d="M440 800 l44 -56 h-42 l-44 56Z"/><path d="M550 800 l44 -56 h-42 l-44 56Z"/><path d="M660 800 l44 -56 h-42 l-44 56Z"/><path d="M770 800 l44 -56 h-42 l-44 56Z"/><path d="M880 800 l44 -56 h-42 l-44 56Z"/><path d="M990 800 l44 -56 h-42 l-44 56Z"/><path d="M1100 800 l44 -56 h-42 l-44 56Z"/>
+  </g>
+  <circle cx="600" cy="393" r="252" fill="#ff5c24" opacity=".13" filter="url(#soft)"/>
+  <circle cx="600" cy="393" r="213" fill="none" stroke="#ff7a00" stroke-width="2" opacity=".5"/>
+  <circle cx="600" cy="393" r="168" fill="#140b05" stroke="#ffe600" stroke-width="1.5" opacity=".7"/>
+  <g stroke="#ffe600" fill="none" stroke-width="2" opacity=".72">
+    <path d="M600 214 V560"/><path d="M486 287 H714"/><path d="M486 287 L418 409"/><path d="M486 287 L554 409"/><path d="M714 287 L646 409"/><path d="M714 287 L782 409"/>
+    <path d="M394 409 H578" stroke-width="7"/><path d="M622 409 H806" stroke-width="7"/>
+    <path d="M600 560 H666 L705 613 H497 L536 560Z" fill="#ff7a00" stroke="none" opacity=".52"/>
+  </g>
+  <g fill="#fff6ff" opacity=".75">
+    <circle cx="228" cy="226" r="2"/><circle cx="318" cy="641" r="1.5"/><circle cx="996" cy="200" r="2"/>
+    <circle cx="1054" cy="539" r="1.5"/><circle cx="143" cy="462" r="1.7"/>
+  </g>
+  <g font-family="ui-monospace, monospace" fill="#fff" fill-opacity=".52" font-size="11" letter-spacing="3">
+    <text x="54" y="706">CONTROL / PROHIBITION / REFORM</text>
+    <text x="54" y="728">WHO BEARS THE RISK?</text>
+  </g>
+
+  <rect width="1200" height="800" fill="url(#dots)" opacity=".6"/>
+  <rect width="1200" height="800" fill="url(#scan)"/>
+  <rect width="1200" height="800" fill="url(#shade)"/>
+  <rect width="1200" height="800" fill="url(#vig)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fff" fill-opacity=".6">
+    <text x="54" y="62" font-size="14" letter-spacing="4">PSYCHOCULTURA / FIELD PLATE 07</text>
+    <text x="54" y="86" font-size="11" letter-spacing="3" fill-opacity=".35">POLITICS &amp; DRUG POLICY</text>
+    <text x="1146" y="754" text-anchor="end" font-size="11" letter-spacing="3" fill-opacity=".32">OPEN ARCHIVE</text>
+  </g>
+</svg>
