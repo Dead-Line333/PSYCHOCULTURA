@@ -1,22 +1,6 @@
 # PSYCHOCULTURA 網站
 
-雙語（繁中／English）精神活性文化檔案。Node.js + SQLite，單一管理員，Markdown 編輯。
-
-## 在自己電腦跑
-
-需要 **Node 24+** 與 pnpm。
-
-```bash
-pnpm install
-pnpm start
-```
-
-打開 <http://localhost:4173>（英文版是 `/en`）。
-
-第一次啟動會建立一個只含範例條目的新資料庫。接著：
-
-1. 打開 `/zh/login`，建立管理員（沒有預設密碼，也沒有公開註冊）。
-2. 到 **編輯桌 → 資料**，匯入 `../archive/psychocultura-archive.json`，選「取代」，就會得到你完整的文章。
+雙語（繁中／English）精神活性文化檔案。Node.js + SQLite，單一管理員（暫時），Markdown 編輯。
 
 ## 設定（環境變數）
 
