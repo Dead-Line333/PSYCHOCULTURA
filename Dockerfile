@@ -15,7 +15,7 @@ COPY server ./server
 COPY public ./public
 
 # The database and uploaded images live in /data. Mount a persistent volume here.
-RUN mkdir -p /data]
+RUN mkdir -p /data
 
 EXPOSE 4173
 CMD ["node", "server/index.js"]
