@@ -1,8 +1,34 @@
-# PSYCHOCULTURA 網站
+# PSYCHOCULTURA
 
-雙語（繁中／English）精神活性文化檔案。Node.js + SQLite，單一管理員（暫時），Markdown 編輯。
+**精神活性文化 · 獨立的開放檔案**
+*The collected states · An independent research archive*
 
-## 設定（環境變數）
+線上閱讀：https://psychocultura-production.up.railway.app
+
+PSYCHOCULTURA 是一份雙語（繁體中文／English）的精神活性文化檔案。它記錄這些分子如何進入歷史、醫學、法律與藝術——而不是如何服用它們。
+
+如果你在藥物社群待過，會發現關於物質本身的討論已經很多：化學結構、劑量、體驗報告，英文和中文都不缺。缺的是它們的歷史：誰在什麼時候、為了什麼理由，把一種分子送進診所、法庭、實驗室或街頭；政策如何形成；恐慌如何被製造；研究又如何在一紙禁令之外，慢慢地死去、再慢慢地回來。
+
+這份檔案試圖補上那一塊。
+
+## 編輯立場
+
+- **史學，而非獵奇。** 每篇條目盡量回到一手文獻與可靠的二手研究，引用可查（`[[cite:N]]` 指向條目末的參考文獻）。
+- **不提供服用指導。** 本站不刊登劑量建議、取得管道或體驗報告式的內容。
+- **減少傷害是常識，不是灰色地帶。** 討論政策與風險時，以證據為準，不以道德恐慌為準。
+- **雙語並行。** 中文與英文條目互為對照；翻譯是一種編輯行為，不是附屬品。
+
+## 內容
+
+條目按分類組織：歷史與人類學、醫學與科學、法律與政策、藝術與文學、社會與文化等，並附年表。
+
+代表條目：〈LSD 簡史〉——從 1938 年的實驗室、薩斯喀徹溫的診所、冷戰的暗房，到今天的臨床試驗，一枚分子的出走與返鄉。
+
+## 技術
+
+Node.js + SQLite，單一管理員（暫時），Markdown 編輯。無框架、無追蹤、無廣告；整份檔案可一鍵匯出為 JSON（含內嵌圖片，不含帳號與密碼），也可匯入還原。
+
+### 環境變數
 
 | 變數 | 預設 | 用途 |
 | --- | --- | --- |
@@ -11,10 +37,11 @@
 | `PSYCHOCULTURA_DATA_DIR` | `./data` | 資料庫、上傳圖片、備份所在的資料夾（上線時指到 volume） |
 | `PSYCHOCULTURA_DB` | `<資料夾>/psychocultura.db` | 直接指定資料庫檔案 |
 | `PSYCHOCULTURA_SETUP_TOKEN` | 空 | 建立第一個管理員所需的「安裝暗號」；上線時務必設定 |
+| `PSYCHOCULTURA_RESET_TOKEN` | 空 | 緊急重設管理員密碼的暗號；設定後 `/zh/reset-password` 才存在，用完請移除 |
 | `PSYCHOCULTURA_SECURE_COOKIE` | 空 | 設 `1`：登入 cookie 加上 Secure（HTTPS 時使用） |
 | `PSYCHOCULTURA_TRUST_PROXY` | `0` | 前面有幾層代理（平台上通常是 `1`），用來辨識真實訪客位址 |
 
-## 常用位置
+### 常用位置
 
 | 想做的事 | 去哪 |
 | --- | --- |
@@ -22,10 +49,9 @@
 | 管理條目、分類、年表、首頁與頁尾文字 | `/zh/desk` |
 | 匯出／匯入整份檔案 | `/zh/desk?tab=data` |
 
-匯出的 JSON 含文章、分類、年表、站內文字與內嵌圖片，不含帳號、密碼與登入紀錄。
 匯入可選「合併」（以 slug 更新）或「取代」；取代前會自動備份到 `data/backups/`。
 
-## Markdown 語法
+### Markdown 語法
 
 ```md
 ## 小標題
@@ -41,14 +67,10 @@
 
 參考文獻在編輯器中以欄位填寫；內文的 `[[cite:1]]` 會變成上標連結。
 
-## 資料
+### 資料與結構
 
-- 資料庫：`data/psychocultura.db`（SQLite）
-- 上傳的圖片：`data/uploads/`
-- 匯入前的自動備份：`data/backups/`
+- 資料庫：`data/psychocultura.db`（SQLite）；上傳圖片：`data/uploads/`；匯入前備份：`data/backups/`
 - 初始範例內容：`server/seed/`，只在建立全新資料庫時使用
-
-## 程式結構
 
 ```text
 server/
@@ -73,5 +95,5 @@ Dockerfile        上線用的容器設定
 
 - Instrument Serif、Newsreader、Space Mono：SIL Open Font License，已隨附。
 - Noto Serif TC 與芫荽（Iansui）的子集字型：開源授權，已隨附；子集以外的字會退回系統字型。
-- 背景動畫 `public/assets/js/trip.js` 取自 **Quit Days / 戒斷打卡**，未修改。
+- 背景動畫 `public/assets/js/trip.js` 
 - 範例條目為本專案原創。
