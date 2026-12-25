@@ -210,6 +210,31 @@ export async function setupAdmin(payload, context = {}) {
   }
 }
 
+// Emergency password reset for the site owner who lost the admin password.
+// Disabled unless PSYCHOCULTURA_RESET_TOKEN is set in the environment; the
+// caller must present that token. Remove the variable after use to close it.
+export function isResetTokenConfigured() {
+  return Boolean(process.env.PSYCHOCULTURA_RESET_TOKEN);
+}
+
+export async function resetAdminPassword({ username, resetToken, password } = {}) {
+  const expected = process.env.PSYCHOCULTURA_RESET_TOKEN;
+  if (!expected) throw new HttpError(404, 'Not found');
+  const digest = (value) => crypto.createHash('sha256').update(String(value || '')).digest();
+  if (!crypto.timingSafeEqual(digest(resetToken), digest(expected))) {
+    throw new HttpError(403, '重設暗號不正確');
+  }
+  const cleanUsername = normalizeUsername(username);
+  const row = db.prepare('SELECT * FROM users WHERE username = ? AND status = ?').get(cleanUsername, 'active');
+  if (!row) throw new HttpError(404, '找不到這個使用者');
+  const passwordHash = await hashPassword(String(password || ''));
+  db.prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?').run(passwordHash, nowIso(), row.id);
+  db.prepare('DELETE FROM sessions WHERE user_id = ?').run(row.id);
+  const user = getAuthUserById(row.id);
+  recordAudit({ actor: user, action: 'auth.password_reset', targetType: 'user', targetId: row.id });
+  return { user };
+}
+
 export async function loginAdmin({ username, password } = {}, context = {}) {
   if (isSetupRequired()) throw new HttpError(409, '尚未建立管理員帳號');
   const cleanUsername = normalizeUsername(username);

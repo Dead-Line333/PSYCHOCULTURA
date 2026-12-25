@@ -15,6 +15,7 @@ import {
 } from './editorial.js';
 import {
   isSetupRequired, isSetupTokenRequired, setupAdmin, loginAdmin, revokeSession,
+  isResetTokenConfigured, resetAdminPassword,
   getSessionUser, sessionCookie, clearSessionCookie,
 } from './auth.js';
 import { exportArchive, importArchive } from './transfer.js';
@@ -508,6 +509,70 @@ async function handleApi(req, res, url) {
   throw new HttpError(404, '找不到 API 路徑');
 }
 
+// Emergency owner password-reset page. Only exists while
+// PSYCHOCULTURA_RESET_TOKEN is set; remove that variable to close it.
+function resetPageHtml(message = '') {
+  const safe = String(message).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重設管理員密碼 · PSYCHOCULTURA</title>
+<style>body{font-family:serif;background:#14110d;color:#ece5d8;display:grid;place-items:center;min-height:100vh;margin:0}
+main{width:min(92vw,380px)}label{display:block;margin:14px 0 6px}input{width:100%;padding:10px;box-sizing:border-box}
+button{margin-top:18px;width:100%;padding:12px;cursor:pointer}p.msg{color:#e8b4b4}</style></head>
+<body><main><h1>重設管理員密碼</h1>${safe ? `<p class="msg">${safe}</p>` : ''}
+<form method="post" action="/zh/reset-password">
+<label>使用者名稱<input name="username" autocomplete="username" required></label>
+<label>重設暗號<input name="resetToken" type="password" required></label>
+<label>新密碼（至少 10 個字元）<input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+<button type="submit">重設密碼</button></form></main></body></html>`;
+}
+
+function sendResetPage(res, status, message = '') {
+  const body = resetPageHtml(message);
+  res.writeHead(status, {
+    ...SECURITY_HEADERS,
+    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Length': Buffer.byteLength(body),
+    'Cache-Control': 'no-store',
+  });
+  res.end(body);
+}
+
+async function handleResetPage(req, res) {
+  if (!isResetTokenConfigured()) {
+    res.writeHead(404, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Not found');
+  }
+  if (req.method === 'GET' || req.method === 'HEAD') return sendResetPage(res, 200);
+  if (req.method !== 'POST') {
+    res.writeHead(405, { Allow: 'GET, HEAD, POST', ...SECURITY_HEADERS });
+    return res.end('Method not allowed');
+  }
+  assertSameOrigin(req);
+  const ip = clientIp(req);
+  assertLoginAllowed(ip);
+  const chunks = [];
+  let length = 0;
+  for await (const chunk of req) {
+    length += chunk.length;
+    if (length > 64 * 1024) throw new HttpError(413, '請求內容過大');
+    chunks.push(chunk);
+  }
+  const params = new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
+  try {
+    await resetAdminPassword({
+      username: params.get('username') || '',
+      resetToken: params.get('resetToken') || '',
+      password: params.get('password') || '',
+    });
+  } catch (error) {
+    if (error instanceof HttpError && error.status === 403) recordLoginFailure(ip);
+    return sendResetPage(res, error instanceof HttpError ? error.status : 500, error.message || '重設失敗');
+  }
+  clearLoginFailures(ip);
+  return sendResetPage(res, 200, '密碼已重設。請到 /zh/login 用新密碼登入，並記得移除 PSYCHOCULTURA_RESET_TOKEN 環境變數。');
+}
+
 const server = http.createServer(async (req, res) => {
   const started = Date.now();
   let url;
@@ -527,6 +592,11 @@ const server = http.createServer(async (req, res) => {
   try {
     if (pathname.startsWith('/api/')) {
       await handleApi(req, res, url);
+      return;
+    }
+
+    if (pathname === '/zh/reset-password') {
+      await handleResetPage(req, res);
       return;
     }
 
