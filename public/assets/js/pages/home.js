@@ -71,6 +71,7 @@ export async function renderHome(ctx) {
         <p class="hero-lede">${escapeHtml(lede)}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="${routePath(locale, ['archive'])}">${escapeHtml(copy.browseArchive)} <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="${routePath(locale, ['submit'])}" data-full-reload>${escapeHtml(copy.submitToUs)} <span aria-hidden="true">→</span></a>
           <button class="btn btn-quiet" type="button" data-random>
             <span class="random-dot" aria-hidden="true"></span>${escapeHtml(copy.randomEntry)}
           </button>

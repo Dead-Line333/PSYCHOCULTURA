@@ -202,7 +202,8 @@ html[data-theme="light"] input[type="color"] { background: rgba(255, 255, 255, 0
 
 /* ---- main transparent surfaces ------------------------------------------ */
 
-html[data-theme="light"] .home-hero-copy {
+html[data-theme="light"] .home-hero-copy,
+html[data-theme="light"] .submit-panel-copy {
   background: linear-gradient(100deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18) 74%, transparent);
 }
 html[data-theme="light"] .archive-search {
@@ -210,6 +211,7 @@ html[data-theme="light"] .archive-search {
   border-color: var(--line);
 }
 html[data-theme="light"] .home-hero,
+html[data-theme="light"] .submit-panel,
 html[data-theme="light"] .dossier,
 html[data-theme="light"] .page-head,
 html[data-theme="light"] .section-head,
@@ -518,3 +520,6 @@ html[data-theme="light"] .transfer-card {
 }
 html[data-theme="light"] .transfer-file-name { color: var(--faint); }
 html[data-theme="light"] .form-status.is-error { color: #9e203a; }
+
+html[data-theme="light"] .submit-lede { color: var(--soft); }
+html[data-theme="light"] .review-meta { background: var(--panel-light-soft); }
