@@ -454,6 +454,7 @@ function interceptLinks(event) {
   if (!anchor) return;
   if (anchor.target && anchor.target !== '_self') return;
   if (anchor.hasAttribute('download')) return;
+  if (anchor.hasAttribute('data-full-reload')) return;
   const raw = anchor.getAttribute('href');
   if (!raw || raw.startsWith('mailto:') || raw.startsWith('tel:') || raw.startsWith('javascript:')) return;
   if (raw.startsWith('#')) return;

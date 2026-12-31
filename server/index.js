@@ -543,29 +543,36 @@ function assertSubmitAllowed(ip) {
 }
 
 function pageShell({ locale, title, body }) {
-  return `<!doctype html><html lang="${locale === 'en' ? 'en' : 'zh-Hant'}"><head><meta charset="utf-8">
+  const zh = locale !== 'en';
+  // Same shell as public/index.html: the preserved trip-canvas background,
+  // page-shell scaffolding and header/footer placeholders, which
+  // submit-page.js fills with the original renderHeader/renderFooter.
+  return `<!doctype html><html lang="${zh ? 'zh-Hant' : 'en'}" data-locale="${zh ? 'zh' : 'en'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#12002a">
+<script src="/assets/js/theme-init.js"></script>
 <title>${escapeHtml(title)} · PSYCHOCULTURA</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/pixel-fonts.css">
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/pages.css">
-<style>
-.submit-shell{width:min(92vw,760px);margin:0 auto;padding:clamp(28px,6vw,72px) 0 96px}
-.submit-shell h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 8px}
-.submit-kicker{font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--pink);font-size:12px;margin:0 0 18px}
-.opsec{border:1px solid var(--pink);background:rgba(255,46,136,.08);padding:18px 20px;margin:28px 0;line-height:1.75}
-.opsec strong{color:var(--pink)}
-.submit-shell label{display:block;margin:22px 0 8px;font-family:var(--mono);font-size:13px;letter-spacing:.08em}
-.submit-shell input[type=text],.submit-shell input[type=email],.submit-shell textarea{width:100%;box-sizing:border-box;background:var(--glass);border:1px solid var(--line);color:var(--ink);padding:12px 14px;font-family:var(--font-body);font-size:17px;border-radius:var(--radius)}
-.submit-shell textarea{min-height:320px;line-height:1.7}
-.submit-shell button{margin-top:28px;background:var(--pink);color:#fff;border:0;padding:14px 34px;font-family:var(--mono);letter-spacing:.1em;cursor:pointer;border-radius:var(--radius)}
-.submit-shell button.reject{background:transparent;border:1px solid var(--line-bright);color:var(--ink)}
-.review-meta{font-family:var(--mono);font-size:14px;line-height:1.9;color:var(--soft);border:1px solid var(--line);padding:16px 20px;margin:24px 0}
-.review-body{line-height:1.85;font-size:18px;border-top:1px solid var(--line);padding-top:24px;margin-top:24px}
-.msg{color:var(--hot)}
-</style></head><body><main class="submit-shell">${body}</main></body></html>`;
+<link rel="stylesheet" href="/assets/css/theme-light.css">
+</head><body data-page="submit">
+<div class="trip" aria-hidden="true">
+<canvas class="trip-canvas" data-trip-canvas></canvas>
+<div class="trip-scrim"></div>
+</div>
+<a class="skip-link" href="#main">${zh ? '跳至主要內容' : 'Skip to content'}</a>
+<div class="page-shell">
+<header id="site-header"><noscript><a class="submit-noscript-brand" href="/${zh ? 'zh' : 'en'}">PSYCHOCULTURA</a></noscript></header>
+<main id="main" tabindex="-1">
+<section class="submit-panel"><div class="submit-panel-copy">${body}</div></section>
+</main>
+<footer id="site-footer"></footer>
+</div>
+<script type="module" src="/assets/js/submit-page.js"></script>
+</body></html>`;
 }
 
 function sendPage(res, status, html) {
@@ -581,23 +588,23 @@ function sendPage(res, status, html) {
 function submitPageHtml(locale, message = '') {
   const zh = locale !== 'en';
   const body = `
-<p class="submit-kicker">SUBMIT · 投稿</p>
-<h1>${zh ? '向檔案館投稿' : 'Submit to the archive'}</h1>
+<p class="eyebrow submit-kicker">SUBMIT · 投稿</p>
+<h1 class="submit-title">${zh ? '向檔案館投稿' : 'Submit to the archive'}</h1>
 <div class="opsec">
 <strong>${zh ? '通信安全警示' : 'OpSec warning'}</strong><br>
 ${zh
     ? '請重視通信隱私。請勿使用境內商業郵箱（如 QQ、網易 163），避免自動化審查攔截與實名風險。推薦使用無痕模式下免手機號註冊的 Outlook，或端到端加密的 Proton Mail、Tuta。'
     : 'Protect your privacy. Do not use mainland commercial mailboxes (QQ, 163) — automated screening and real-name risk. Use Outlook registered without a phone number in a private window, or end-to-end encrypted Proton Mail / Tuta.'}
 </div>
-${message ? `<p class="msg">${escapeHtml(message)}</p>` : ''}
-<form method="post" action="/api/submit">
+${message ? `<p class="form-status">${escapeHtml(message)}</p>` : ''}
+<form class="submit-form" method="post" action="/api/submit">
 <input type="hidden" name="locale" value="${locale}">
-<label>${zh ? '標題' : 'Title'}<input type="text" name="title" maxlength="200" required></label>
-<label>${zh ? '筆名 / 代號' : 'Pen name'}<input type="text" name="author_name" maxlength="80" required></label>
-<label>${zh ? '聯絡郵箱' : 'Contact email'}<input type="email" name="author_email" maxlength="254" required></label>
-<label>${zh ? '正文（Markdown）' : 'Manuscript (Markdown)'}<textarea name="content_markdown" required></textarea></label>
+<label class="field"><span class="field-label">${zh ? '標題' : 'Title'}</span><input type="text" name="title" maxlength="200" required></label>
+<label class="field"><span class="field-label">${zh ? '筆名 / 代號' : 'Pen name'}</span><input type="text" name="author_name" maxlength="80" required></label>
+<label class="field"><span class="field-label">${zh ? '聯絡郵箱' : 'Contact email'}</span><input type="email" name="author_email" maxlength="254" required></label>
+<label class="field"><span class="field-label">${zh ? '正文（Markdown）' : 'Manuscript (Markdown)'}</span><textarea name="content_markdown" required></textarea></label>
 <input type="text" name="website_url" style="display:none" tabindex="-1" autocomplete="off">
-<button type="submit">${zh ? '投遞稿件' : 'Submit'}</button>
+<div class="submit-actions"><button class="btn btn-primary" type="submit">${zh ? '投遞稿件' : 'Submit'} <span aria-hidden="true">→</span></button></div>
 </form>`;
   return pageShell({ locale, title: zh ? '投稿' : 'Submit', body });
 }
@@ -608,7 +615,7 @@ async function handleSubmit(req, res) {
   const locale = params.get('locale') === 'en' ? 'en' : 'zh';
   // Honeypot: bots fill the hidden field. Silently accept, store nothing.
   if (String(params.get('website_url') || '').trim()) {
-    return sendPage(res, 200, pageShell({ locale, title: '投稿', body: '<h1>已收到，謝謝。</h1>' }));
+    return sendPage(res, 200, pageShell({ locale, title: '投稿', body: '<h1 class="submit-title">已收到，謝謝。</h1>' }));
   }
   assertSubmitAllowed(clientIp(req));
   let submission;
@@ -631,7 +638,7 @@ async function handleSubmit(req, res) {
   return sendPage(res, 200, pageShell({
     locale,
     title: locale === 'en' ? 'Received' : '已收到',
-    body: `<p class="submit-kicker">SUBMIT · 投稿</p><h1>${locale === 'en' ? 'Received. Thank you.' : '已收到，謝謝。'}</h1><p>${locale === 'en' ? 'The keeper will review it and write back to your email.' : '館長審核後會回信到你的郵箱。'}</p>`,
+    body: `<p class="eyebrow submit-kicker">SUBMIT · 投稿</p><h1 class="submit-title">${locale === 'en' ? 'Received. Thank you.' : '已收到，謝謝。'}</h1><p class="submit-lede">${locale === 'en' ? 'The keeper will review it and write back to your email.' : '館長審核後會回信到你的郵箱。'}</p>`,
   }));
 }
 
@@ -643,25 +650,25 @@ function handleReviewPage(req, res, url) {
   if (!submission || submission.status !== 'pending') {
     return sendPage(res, 404, pageShell({
       locale: 'zh', title: '連結無效',
-      body: '<p class="submit-kicker">REVIEW · 審校</p><h1>審核連結無效或已使用。</h1>',
+      body: '<p class="eyebrow submit-kicker">REVIEW · 審校</p><h1 class="submit-title">審核連結無效或已使用。</h1>',
     }));
   }
   const { html } = renderMarkdown(submission.content_markdown, { locale: 'zh' });
   const body = `
-<p class="submit-kicker">REVIEW · 審校</p>
-<h1>${escapeHtml(submission.title)}</h1>
+<p class="eyebrow submit-kicker">REVIEW · 審校</p>
+<h1 class="submit-title">${escapeHtml(submission.title)}</h1>
 <div class="review-meta">筆名：${escapeHtml(submission.author_name)}<br>郵箱：${escapeHtml(submission.author_email)}<br>投遞：${escapeHtml(submission.created_at)}</div>
-<article class="review-body">${html}</article>
-<form method="post" action="/api/review/decision">
+<article class="prose review-body">${html}</article>
+<form class="submit-form review-form" method="post" action="/api/review/decision">
 <input type="hidden" name="token" value="${escapeHtml(token)}">
 <input type="hidden" name="action" value="approve">
-<button type="submit">批准（建立草稿）</button>
+<div class="submit-actions"><button class="btn btn-primary" type="submit">批准（建立草稿） <span aria-hidden="true">→</span></button></div>
 </form>
-<form method="post" action="/api/review/decision">
+<form class="submit-form review-form" method="post" action="/api/review/decision">
 <input type="hidden" name="token" value="${escapeHtml(token)}">
 <input type="hidden" name="action" value="reject">
-<label>駁回修改意見<textarea name="reason" style="min-height:120px"></textarea></label>
-<button type="submit" class="reject">附理由駁回</button>
+<label class="field"><span class="field-label">駁回修改意見</span><textarea name="reason" style="min-height:120px"></textarea></label>
+<div class="submit-actions"><button type="submit" class="btn btn-ghost">附理由駁回</button></div>
 </form>`;
   return sendPage(res, 200, pageShell({ locale: 'zh', title: '審校', body }));
 }
@@ -681,7 +688,7 @@ async function handleReviewDecision(req, res) {
       });
       return sendPage(res, 200, pageShell({
         locale: 'zh', title: '已批准',
-        body: `<p class="submit-kicker">REVIEW · 審校</p><h1>已批准，草稿已建立。</h1><p>到工作桌補分類與英文版後發布。</p>`,
+        body: `<p class="eyebrow submit-kicker">REVIEW · 審校</p><h1 class="submit-title">已批准，草稿已建立。</h1><p class="submit-lede">到工作桌補分類與英文版後發布。</p>`,
       }));
     }
     if (action === 'reject') {
@@ -693,7 +700,7 @@ async function handleReviewDecision(req, res) {
       });
       return sendPage(res, 200, pageShell({
         locale: 'zh', title: '已駁回',
-        body: '<p class="submit-kicker">REVIEW · 審校</p><h1>已駁回，通知信已寄出。</h1>',
+        body: '<p class="eyebrow submit-kicker">REVIEW · 審校</p><h1 class="submit-title">已駁回，通知信已寄出。</h1>',
       }));
     }
     throw badRequest('未知操作');
@@ -701,7 +708,7 @@ async function handleReviewDecision(req, res) {
     const status = error instanceof HttpError ? error.status : 500;
     return sendPage(res, status, pageShell({
       locale: 'zh', title: '審校',
-      body: `<p class="submit-kicker">REVIEW · 審校</p><h1>${escapeHtml(error.message || '操作失敗')}</h1>`,
+      body: `<p class="eyebrow submit-kicker">REVIEW · 審校</p><h1 class="submit-title">${escapeHtml(error.message || '操作失敗')}</h1>`,
     }));
   }
 }

@@ -70,6 +70,27 @@ test('submit page renders with OpSec warning and honeypot', async () => {
   assert.match(html, /請勿使用境內商業郵箱/);
   assert.match(html, /Proton Mail/);
   assert.match(html, /name="website_url" style="display:none"/);
+  // Same shell as the original site: trip background, header/footer
+  // placeholders, black translucent panel, shared fonts/stylesheets.
+  assert.match(html, /data-locale="zh"/);
+  assert.match(html, /class="trip-canvas" data-trip-canvas/);
+  assert.match(html, /class="trip-scrim"/);
+  assert.match(html, /<header id="site-header">/);
+  assert.match(html, /<footer id="site-footer">/);
+  assert.match(html, /class="submit-panel"/);
+  assert.match(html, /\/assets\/css\/pages\.css/);
+  assert.match(html, /\/assets\/js\/submit-page\.js/);
+});
+
+test('homepage hero links to the submit page beside browse', () => {
+  const home = fs.readFileSync(path.join(root, 'public/assets/js/pages/home.js'), 'utf8');
+  const i18n = fs.readFileSync(path.join(root, 'public/assets/js/i18n.js'), 'utf8');
+  const app = fs.readFileSync(path.join(root, 'public/assets/js/app.js'), 'utf8');
+  assert.match(i18n, /submitToUs: '給我們投稿'/);
+  assert.match(i18n, /submitToUs: 'Submit'/);
+  assert.match(home, /btn btn-ghost[^>]*\['submit'\][^>]*data-full-reload/);
+  // The SPA router must let the server-rendered submit page load for real.
+  assert.match(app, /hasAttribute\('data-full-reload'\)/);
 });
 
 test('honeypot submission is silently accepted and not stored', async () => {

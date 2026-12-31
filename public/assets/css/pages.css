@@ -1012,7 +1012,7 @@ html[data-locale="zh"] .copy-key { font-family: var(--body-zh); font-size: 11px;
   .hero-ornament { font-size: 230px; right: -2%; bottom: -12%; }
   .hero-lede { font-size: 17px; line-height: 1.5; }
   html[data-locale="zh"] .hero-lede { font-size: 14.5px; line-height: 1.9; }
-  .hero-actions { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .hero-actions { align-items: center; flex-direction: row; flex-wrap: wrap; gap: 8px 12px; }
   .hero-actions .btn-quiet { min-height: 33px; padding-inline: 0; }
   .hero-folio { gap: 7px 15px; padding-top: 13px; }
   .hero-folio > div { gap: 5px; }
@@ -2327,4 +2327,136 @@ html[data-locale="en"] .transfer-pocket-note { font-family: var(--font-body); fo
   .transfer-card { padding: 15px 13px; }
   .transfer-card > p:not(.eyebrow):not(.transfer-note) { min-height: 0; }
   .transfer-mark { font-size: 38px; }
+}
+
+/* --------------------------------------------------------------------------
+   SUBMIT / REVIEW — server-rendered pages in the original reading room:
+   preserved trip background behind a black translucent panel, exactly the
+   home-hero surface, with the shared header, fonts and button styles.
+   -------------------------------------------------------------------------- */
+
+.submit-noscript-brand {
+  display: inline-block;
+  padding: 18px 2px;
+  color: var(--ink);
+  font-family: var(--display-en);
+  font-size: 29px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.submit-panel {
+  position: relative;
+  max-width: 860px;
+  margin: 20px auto 0;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(90% 160% at 0% 0%, rgba(255, 46, 136, 0.085), transparent 54%),
+    radial-gradient(80% 120% at 100% 100%, rgba(0, 229, 255, 0.055), transparent 58%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.045), transparent 43%, rgba(0, 0, 0, 0.22)),
+    rgba(2, 0, 7, 0.82);
+  box-shadow: 0 38px 90px -52px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.submit-panel::before,
+.submit-panel::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  opacity: 0.65;
+}
+.submit-panel::before { top: 11px; left: 11px; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.submit-panel::after { right: 11px; bottom: 11px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+
+.submit-panel-copy {
+  position: relative;
+  padding: clamp(28px, 4.6vw, 56px) clamp(22px, 4vw, 58px) clamp(30px, 4vw, 48px);
+  background: linear-gradient(100deg, rgba(1, 0, 5, 0.35), rgba(1, 0, 5, 0.06) 70%, transparent);
+}
+
+.submit-kicker { color: var(--pink); }
+
+.submit-title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5.6vw, 72px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  text-shadow: 0 2px 34px rgba(0, 0, 0, 0.5);
+}
+html[data-locale="zh"] .submit-title {
+  font-family: var(--display-zh);
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: 0.045em;
+}
+
+.submit-lede {
+  max-width: 590px;
+  margin-top: 18px;
+  color: rgba(255, 247, 255, 0.88);
+  font-family: var(--font-body);
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.6;
+}
+html[data-locale="zh"] .submit-lede { font-family: var(--body-zh); font-size: 15px; line-height: 1.95; }
+
+.opsec {
+  margin-top: 28px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 46, 136, 0.55);
+  background: rgba(255, 46, 136, 0.07);
+  color: var(--soft);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.75;
+}
+html[data-locale="zh"] .opsec { font-family: var(--body-zh); font-size: 14px; line-height: 1.95; }
+.opsec strong { color: var(--pink); font-weight: 700; }
+
+.submit-panel .form-status { margin-top: 18px; }
+
+.submit-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+.submit-form textarea { min-height: 320px; line-height: 1.7; }
+html[data-locale="zh"] .submit-form textarea { font-family: var(--body-zh); }
+
+.submit-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 4px; }
+
+.review-meta {
+  margin-top: 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-soft);
+  background: rgba(2, 0, 7, 0.58);
+  color: var(--soft);
+  font-family: var(--body-zh);
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.review-body {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.review-form { margin-top: 24px; }
+.review-form textarea { min-height: 120px; }
+
+@media (max-width: 800px) {
+  .submit-panel { margin-top: 10px; }
+  .submit-panel-copy { padding: 24px 18px 28px; }
+  .submit-title { font-size: clamp(34px, 10vw, 48px); }
+  html[data-locale="zh"] .submit-title { font-size: clamp(32px, 9.4vw, 44px); }
+  .submit-form textarea { min-height: 260px; }
 }
