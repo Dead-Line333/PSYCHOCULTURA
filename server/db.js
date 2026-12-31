@@ -146,6 +146,33 @@ function ensureSchema() {
     CREATE INDEX IF NOT EXISTS idx_audit_created
       ON audit_log(created_at);
 
+    CREATE TABLE IF NOT EXISTS submissions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      author_name TEXT NOT NULL,
+      author_email TEXT NOT NULL,
+      content_markdown TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','published','rejected')),
+      review_token_hash TEXT UNIQUE,
+      reject_reason TEXT,
+      article_id INTEGER REFERENCES articles(id) ON DELETE SET NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      reviewed_at TEXT
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_submissions_status
+      ON submissions(status, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS mail_outbox (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      to_addr TEXT NOT NULL,
+      subject TEXT NOT NULL,
+      body TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'queued' CHECK (status IN ('queued','sent','failed')),
+      created_at TEXT NOT NULL
+    );
+
     CREATE INDEX IF NOT EXISTS idx_articles_status_updated
       ON articles(status, updated_at DESC);
     CREATE INDEX IF NOT EXISTS idx_articles_category

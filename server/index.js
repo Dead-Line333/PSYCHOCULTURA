@@ -24,6 +24,8 @@ import { hasPermission, PERMISSIONS } from './permissions.js';
 import { PUBLIC_DIR, UPLOADS_DIR } from './paths.js';
 import { renderMarkdown } from './markdown.js';
 import { HttpError, badRequest } from './errors.js';
+import { createSubmission, getSubmissionByToken, approveSubmission, rejectSubmission } from './submissions.js';
+import { sendMail, SITE_URL, ADMIN_EMAIL } from './mail.js';
 
 const PORT = Number(process.env.PORT || 4173);
 // Local default is loopback only. Containers/hosting set PSYCHOCULTURA_HOST=0.0.0.0.
@@ -509,6 +511,201 @@ async function handleApi(req, res, url) {
   throw new HttpError(404, '找不到 API 路徑');
 }
 
+// ---- public submissions + magic-link review ----
+
+const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
+
+async function readFormBody(req, limitBytes = 512 * 1024) {
+  const chunks = [];
+  let length = 0;
+  for await (const chunk of req) {
+    length += chunk.length;
+    if (length > limitBytes) throw new HttpError(413, '請求內容過大');
+    chunks.push(chunk);
+  }
+  return new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
+}
+
+const SUBMIT_WINDOW_MS = 60 * 60 * 1000;
+const SUBMIT_MAX_PER_WINDOW = 5;
+const submitAttempts = new Map();
+
+function assertSubmitAllowed(ip) {
+  const now = Date.now();
+  const entry = submitAttempts.get(ip);
+  if (entry && entry.resetAt > now && entry.count >= SUBMIT_MAX_PER_WINDOW) {
+    throw new HttpError(429, '投稿太頻繁，請稍後再試');
+  }
+  if (!entry || entry.resetAt <= now) submitAttempts.set(ip, { count: 1, resetAt: now + SUBMIT_WINDOW_MS });
+  else entry.count += 1;
+}
+
+function pageShell({ locale, title, body }) {
+  return `<!doctype html><html lang="${locale === 'en' ? 'en' : 'zh-Hant'}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#12002a">
+<title>${escapeHtml(title)} · PSYCHOCULTURA</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<style>
+.submit-shell{width:min(92vw,760px);margin:0 auto;padding:clamp(28px,6vw,72px) 0 96px}
+.submit-shell h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 8px}
+.submit-kicker{font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--pink);font-size:12px;margin:0 0 18px}
+.opsec{border:1px solid var(--pink);background:rgba(255,46,136,.08);padding:18px 20px;margin:28px 0;line-height:1.75}
+.opsec strong{color:var(--pink)}
+.submit-shell label{display:block;margin:22px 0 8px;font-family:var(--mono);font-size:13px;letter-spacing:.08em}
+.submit-shell input[type=text],.submit-shell input[type=email],.submit-shell textarea{width:100%;box-sizing:border-box;background:var(--glass);border:1px solid var(--line);color:var(--ink);padding:12px 14px;font-family:var(--font-body);font-size:17px;border-radius:var(--radius)}
+.submit-shell textarea{min-height:320px;line-height:1.7}
+.submit-shell button{margin-top:28px;background:var(--pink);color:#fff;border:0;padding:14px 34px;font-family:var(--mono);letter-spacing:.1em;cursor:pointer;border-radius:var(--radius)}
+.submit-shell button.reject{background:transparent;border:1px solid var(--line-bright);color:var(--ink)}
+.review-meta{font-family:var(--mono);font-size:14px;line-height:1.9;color:var(--soft);border:1px solid var(--line);padding:16px 20px;margin:24px 0}
+.review-body{line-height:1.85;font-size:18px;border-top:1px solid var(--line);padding-top:24px;margin-top:24px}
+.msg{color:var(--hot)}
+</style></head><body><main class="submit-shell">${body}</main></body></html>`;
+}
+
+function sendPage(res, status, html) {
+  res.writeHead(status, {
+    ...SECURITY_HEADERS,
+    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Length': Buffer.byteLength(html),
+    'Cache-Control': 'no-store',
+  });
+  res.end(html);
+}
+
+function submitPageHtml(locale, message = '') {
+  const zh = locale !== 'en';
+  const body = `
+<p class="submit-kicker">SUBMIT · 投稿</p>
+<h1>${zh ? '向檔案館投稿' : 'Submit to the archive'}</h1>
+<div class="opsec">
+<strong>${zh ? '通信安全警示' : 'OpSec warning'}</strong><br>
+${zh
+    ? '請重視通信隱私。請勿使用境內商業郵箱（如 QQ、網易 163），避免自動化審查攔截與實名風險。推薦使用無痕模式下免手機號註冊的 Outlook，或端到端加密的 Proton Mail、Tuta。'
+    : 'Protect your privacy. Do not use mainland commercial mailboxes (QQ, 163) — automated screening and real-name risk. Use Outlook registered without a phone number in a private window, or end-to-end encrypted Proton Mail / Tuta.'}
+</div>
+${message ? `<p class="msg">${escapeHtml(message)}</p>` : ''}
+<form method="post" action="/api/submit">
+<input type="hidden" name="locale" value="${locale}">
+<label>${zh ? '標題' : 'Title'}<input type="text" name="title" maxlength="200" required></label>
+<label>${zh ? '筆名 / 代號' : 'Pen name'}<input type="text" name="author_name" maxlength="80" required></label>
+<label>${zh ? '聯絡郵箱' : 'Contact email'}<input type="email" name="author_email" maxlength="254" required></label>
+<label>${zh ? '正文（Markdown）' : 'Manuscript (Markdown)'}<textarea name="content_markdown" required></textarea></label>
+<input type="text" name="website_url" style="display:none" tabindex="-1" autocomplete="off">
+<button type="submit">${zh ? '投遞稿件' : 'Submit'}</button>
+</form>`;
+  return pageShell({ locale, title: zh ? '投稿' : 'Submit', body });
+}
+
+async function handleSubmit(req, res) {
+  assertSameOrigin(req);
+  const params = await readFormBody(req);
+  const locale = params.get('locale') === 'en' ? 'en' : 'zh';
+  // Honeypot: bots fill the hidden field. Silently accept, store nothing.
+  if (String(params.get('website_url') || '').trim()) {
+    return sendPage(res, 200, pageShell({ locale, title: '投稿', body: '<h1>已收到，謝謝。</h1>' }));
+  }
+  assertSubmitAllowed(clientIp(req));
+  let submission;
+  try {
+    submission = createSubmission({
+      title: params.get('title'),
+      author_name: params.get('author_name'),
+      author_email: params.get('author_email'),
+      content_markdown: params.get('content_markdown'),
+    });
+  } catch (error) {
+    return sendPage(res, error instanceof HttpError ? error.status : 500,
+      submitPageHtml(locale, error.message || '投稿失敗'));
+  }
+  await sendMail({
+    to: ADMIN_EMAIL,
+    subject: `[PSYCHOCULTURA 投稿] ${submission.title}`,
+    text: `新投稿待審核\n\n標題：${submission.title}\n筆名：${submission.authorName}\n郵箱：${submission.authorEmail}\n\n審核連結（一次性）：${SITE_URL}/zh/review?token=${submission.token}\n`,
+  });
+  return sendPage(res, 200, pageShell({
+    locale,
+    title: locale === 'en' ? 'Received' : '已收到',
+    body: `<p class="submit-kicker">SUBMIT · 投稿</p><h1>${locale === 'en' ? 'Received. Thank you.' : '已收到，謝謝。'}</h1><p>${locale === 'en' ? 'The keeper will review it and write back to your email.' : '館長審核後會回信到你的郵箱。'}</p>`,
+  }));
+}
+
+// GET only renders a preview — mail scanners prefetch links, so this route
+// must never mutate the database. Decisions happen via POST below.
+function handleReviewPage(req, res, url) {
+  const token = url.searchParams.get('token') || '';
+  const submission = getSubmissionByToken(token);
+  if (!submission || submission.status !== 'pending') {
+    return sendPage(res, 404, pageShell({
+      locale: 'zh', title: '連結無效',
+      body: '<p class="submit-kicker">REVIEW · 審校</p><h1>審核連結無效或已使用。</h1>',
+    }));
+  }
+  const { html } = renderMarkdown(submission.content_markdown, { locale: 'zh' });
+  const body = `
+<p class="submit-kicker">REVIEW · 審校</p>
+<h1>${escapeHtml(submission.title)}</h1>
+<div class="review-meta">筆名：${escapeHtml(submission.author_name)}<br>郵箱：${escapeHtml(submission.author_email)}<br>投遞：${escapeHtml(submission.created_at)}</div>
+<article class="review-body">${html}</article>
+<form method="post" action="/api/review/decision">
+<input type="hidden" name="token" value="${escapeHtml(token)}">
+<input type="hidden" name="action" value="approve">
+<button type="submit">批准（建立草稿）</button>
+</form>
+<form method="post" action="/api/review/decision">
+<input type="hidden" name="token" value="${escapeHtml(token)}">
+<input type="hidden" name="action" value="reject">
+<label>駁回修改意見<textarea name="reason" style="min-height:120px"></textarea></label>
+<button type="submit" class="reject">附理由駁回</button>
+</form>`;
+  return sendPage(res, 200, pageShell({ locale: 'zh', title: '審校', body }));
+}
+
+async function handleReviewDecision(req, res) {
+  assertSameOrigin(req);
+  const params = await readFormBody(req, 64 * 1024);
+  const token = params.get('token') || '';
+  const action = params.get('action') || '';
+  try {
+    if (action === 'approve') {
+      const submission = approveSubmission(token);
+      await sendMail({
+        to: submission.author_email,
+        subject: '[PSYCHOCULTURA] 你的稿件已通過審核',
+        text: `${submission.author_name} 你好，\n\n你的稿件《${submission.title}》已通過審核，正在編輯排版，發布後會再通知你。謝謝投稿。\n\nPSYCHOCULTURA\n${SITE_URL}\n`,
+      });
+      return sendPage(res, 200, pageShell({
+        locale: 'zh', title: '已批准',
+        body: `<p class="submit-kicker">REVIEW · 審校</p><h1>已批准，草稿已建立。</h1><p>到工作桌補分類與英文版後發布。</p>`,
+      }));
+    }
+    if (action === 'reject') {
+      const submission = rejectSubmission(token, params.get('reason') || '');
+      await sendMail({
+        to: submission.author_email,
+        subject: '[PSYCHOCULTURA] 關於你的投稿',
+        text: `${submission.author_name} 你好，\n\n謝謝你投遞《${submission.title}》。這次未能採用，館長的修改意見如下：\n\n${submission.reject_reason || '（未附意見）'}\n\n歡迎修改後再投。\n\nPSYCHOCULTURA\n${SITE_URL}\n`,
+      });
+      return sendPage(res, 200, pageShell({
+        locale: 'zh', title: '已駁回',
+        body: '<p class="submit-kicker">REVIEW · 審校</p><h1>已駁回，通知信已寄出。</h1>',
+      }));
+    }
+    throw badRequest('未知操作');
+  } catch (error) {
+    const status = error instanceof HttpError ? error.status : 500;
+    return sendPage(res, status, pageShell({
+      locale: 'zh', title: '審校',
+      body: `<p class="submit-kicker">REVIEW · 審校</p><h1>${escapeHtml(error.message || '操作失敗')}</h1>`,
+    }));
+  }
+}
+
 // Emergency owner password-reset page. Only exists while
 // PSYCHOCULTURA_RESET_TOKEN is set; remove that variable to close it.
 function resetPageHtml(message = '') {
@@ -590,6 +787,32 @@ const server = http.createServer(async (req, res) => {
   }
 
   try {
+    if (pathname === '/zh/submit' || pathname === '/en/submit') {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.writeHead(405, { Allow: 'GET, HEAD', ...SECURITY_HEADERS });
+        return res.end('Method not allowed');
+      }
+      return sendPage(res, 200, submitPageHtml(pathname.startsWith('/en/') ? 'en' : 'zh'));
+    }
+
+    if (pathname === '/api/submit' && req.method === 'POST') {
+      await handleSubmit(req, res);
+      return;
+    }
+
+    if (pathname === '/zh/review') {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.writeHead(405, { Allow: 'GET, HEAD', ...SECURITY_HEADERS });
+        return res.end('Method not allowed');
+      }
+      return handleReviewPage(req, res, url);
+    }
+
+    if (pathname === '/api/review/decision' && req.method === 'POST') {
+      await handleReviewDecision(req, res);
+      return;
+    }
+
     if (pathname.startsWith('/api/')) {
       await handleApi(req, res, url);
       return;
